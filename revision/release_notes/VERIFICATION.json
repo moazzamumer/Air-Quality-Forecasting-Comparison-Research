@@ -1,0 +1,23 @@
+{
+  "prepared_date": "2026-10-06",
+  "version": "1.0.0",
+  "code_license": "MIT",
+  "raw_dataset_included": true,
+  "source_sha256": "77e164b3b74cc75adb7293803f69ba090b96ac7eaf1e5ddbd6179be8d95e3e64",
+  "original_experiment_files_preserved": 1160,
+  "scientific_contract_tests_passed": 25,
+  "saved_analysis_reproduction_passed": true,
+  "preprocessing_and_feature_analysis_reproduction_passed": true,
+  "key_result_tables_matched": 10,
+  "nine_regenerated_png_figures_match_archived_checksums": true,
+  "notebook_code_cells_executed": true,
+  "syntax_checked_python_files": 26,
+  "documentation_files_checked": 5,
+  "full_model_matrix_retrained_during_release_check": false,
+  "environment_scope": "Archive extraction and reproduction checked using the observed project environment; installation in a new environment and the full fresh-training entry point were not executed.",
+  "zenodo_publication_performed": false,
+  "doi_assigned": false,
+  "archive_sha256": "1db0773ff24f3216177b18af2811ab2bfd7f954ea6c3ccaffbe53f665edb6263",
+  "archive_size_mib": 13.48,
+  "archive_files": 1176
+}
