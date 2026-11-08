@@ -1,0 +1,50 @@
+[
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Gondal",
+      "given_name": "Moazzam Umer"
+    },
+    "affiliations": [
+      {
+        "name": "School of Computing, National University of Computer & Emerging Sciences (FAST), Lahore, Pakistan"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Qudous",
+      "given_name": "Hamad Ul"
+    },
+    "affiliations": [
+      {
+        "name": "School of Computing, National University of Computer & Emerging Sciences (FAST), Lahore, Pakistan"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Farhan",
+      "given_name": "Asma Ahmad"
+    },
+    "affiliations": [
+      {
+        "name": "School of Computing, National University of Computer & Emerging Sciences (FAST), Lahore, Pakistan"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Alamri",
+      "given_name": "Sultan"
+    },
+    "affiliations": [
+      {
+        "name": "College of Computing and Informatics, Saudi Electronic University, Riyadh, Saudi Arabia"
+      }
+    ]
+  }
+]
