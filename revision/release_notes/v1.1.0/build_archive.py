@@ -42,6 +42,8 @@ verification = {
         'date_utc': '2024-01-15',
         'joined_hours': 24,
         'exact_archived_pollutant_values': 192,
+        'exact_archived_weather_values': 45,
+        'weather_values_compared': 48,
         'both_api_requests_succeeded': True,
         'saved_request_records_contain_no_api_key': True,
     },
