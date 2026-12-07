@@ -21,3 +21,26 @@ PM_Forecasting_Environmental_Modeling_Assessment_Submission
 /Scientific_Reports_Revision_Submission_3/
 /Scientific_Reports_Revision_Submission_3.zip
 /Zenodo_PM25_Code_v1.1.0.zip
+
+# Local manuscript preparation and correspondence
+/.private_repository_backup/
+/revision/submission_notes/
+/revision/submission_2_notes/
+/revision/submission_3_notes/
+/revision/manuscript/
+/revision/response/
+/legacy/notebooks/weather_data_extraction.ipynb
+/revision/PHASE4A_AUTHOR_REVIEW.md
+/revision/RESPONSE_TO_REVIEWERS.md
+/revision/REVIEWER_TRACKER.md
+/revision/REVISION_PLAN.md
+/revision/decisions.md
+/revision/flow.md
+/revision/corrected/AUTHOR_DECISION.md
+/revision/corrected/reports/PHASE4A_REVIEW.md
+/revision/corrected/reports/REVIEWER_EVIDENCE.md
+/revision/reports/PHASE3_FINDINGS_LEDGER.md
+/revision/reports/PHASE4A_CRITICAL_REVIEW.md
+/revision/reports/PHASE4A_LIFECYCLE_REVIEW.md
+/revision/reports/NOTEBOOK_MANUSCRIPT_DISCREPANCIES.md
+/revision/corrected/reports/EXECUTION_STATUS.md

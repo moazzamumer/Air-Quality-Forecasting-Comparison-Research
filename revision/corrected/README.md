@@ -1,11 +1,41 @@
-# Corrected-input revision runs
+# Corrected-input forecasting experiments
 
-**Current status, 1 October 2026: analysis and saved-evidence checks complete for 128 successful tasks; one bounded broad-input SARIMAX control failed and is declared unavailable. All 120 main experiment tasks passed.** Start with [the fresh evidence review](reports/PHASE4A_REVIEW.md), [corrected notebook](main_revision.ipynb) and [author decision checkpoint](AUTHOR_DECISION.md).
+This directory contains the experiments underlying the manuscript. The primary
+comparison covers 23 weekly forecast origins and 3,624 observed target hours.
+The saved evidence records 128 successful tasks and one broad-input SARIMAX
+control that failed bounded convergence and is excluded from comparisons.
 
-This is the versioned continuation of the existing revision experiments. The original source CSV, `main.ipynb`, submitted manuscript, and `revision/artifacts/` remain the pre-correction record. Start with [the locked protocol](PROTOCOL.md) and [the input audit](artifacts/phase1/input_audit.json).
+## Organization
 
-The corrected working calendar masks four invalid pollutant input cells during loading. The target, 23 forecast origins, 3,624 scored hours, three model families, two updating regimes, validation rule, seeds, controls and EWMA grid remain the intended study design. Corrected training-only validation selected the same settings before the 23-week matrix ran.
+- [main_revision.ipynb](main_revision.ipynb): notebook entry point.
+- [PROTOCOL.md](PROTOCOL.md): preprocessing, validation, training and scoring rules.
+- `code/` and `config/`: implementation and recorded settings.
+- `artifacts/phase1/`: source/input audit and training-only feature analysis.
+- [artifacts/phase2/selection.json](artifacts/phase2/selection.json): validation candidates and selected configurations.
+- `artifacts/coverage_reconsideration/`: primary two-regime forecast matrix and the complete-context sensitivity.
+- `artifacts/phase3/`: downstream analyses, tables, figures and postfit audit.
+- [reports/PHASE3_RESULTS.md](reports/PHASE3_RESULTS.md): saved analysis results.
 
-`code/` contains the versioned implementation. `artifacts/phase1/` contains the source/input audit and corrected training-only feature analysis; `artifacts/phase2/` is corrected validation; `artifacts/coverage_reconsideration/` is the corrected two-regime experiment matrix; `artifacts/phase3/` is the downstream analysis. Results in these directories are not manuscript-ready until the full integrity check and author review are complete.
+Four chemically invalid predictor values are masked as missing in a working
+calendar. The raw CSV and PM2.5 targets are preserved. Calendar gaps, causal
+inference-history filling, observed-hour scoring and actual future gas inputs
+are defined in the protocol. The evaluation is retrospective Perfect Prognosis,
+not a demonstration of operational forecast skill.
 
-The original training command is `bash revision/corrected/run_after_validation.sh`. With the signed declared control failure, regenerate final tables, figures and evidence checks using `bash revision/corrected/run_analysis.sh`; this performs no model fitting. Each stage must exit successfully before the next starts. `postfit_audit.json` records the technical gate, successful tasks and unavailable control separately. Moazzam does not need to run these scripts.
+## Reproduction
+
+For the versioned dataset, dependencies and reproduction instructions, use the
+archive at https://doi.org/10.5281/zenodo.24945464. The raw dataset belongs in
+`data/beijing.csv` at the project root. Run commands from the project root using
+the study environment described in `requirements-observed.txt`; this dependency
+record is not a portable lockfile.
+
+The model-fitting pipeline is `bash revision/corrected/run_after_validation.sh`.
+To regenerate saved-output analyses and evidence checks without model fitting,
+use `bash revision/corrected/run_analysis.sh`. Read the scripts before execution;
+they write outputs. Existing failures and recoveries are retained in the saved
+evidence and should not be silently treated as successful fits.
+
+The original notebook and earlier artifacts are retained outside this directory
+as pre-correction records. The study's provenance and station-validation
+limitations remain applicable.

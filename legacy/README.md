@@ -8,7 +8,7 @@ paths. File contents have not been changed by archival.
 |---|---|
 | `scripts/regime1_all_models.py` | `regime1_all_models.py` |
 | `scripts/regime1_enhanced.py` | `regime1_enhanced.py` |
-| `notebooks/weather_data_extraction.ipynb` | `weather_data_extraction.ipynb` |
+| `notebooks/weather_data_extraction.ipynb` (local only) | Historical extraction notebook |
 | `outputs/figures/` | `figures/` |
 | `outputs/regime1_weekly_plots/` | `regime1_weekly_plots/` |
 | `exploratory/Nixtlaverse Models/` | `Nixtlaverse Models/` |
@@ -22,3 +22,5 @@ The relocation/checksum record is `../revision/archive_locations.json`. The
 Phase 1 original preservation baseline is unchanged and resolves these moved
 paths automatically. Existing exploratory/log ignore policies apply at the new
 locations too.
+
+The historical extraction notebook is retained locally but is excluded from public Git tracking. The public extraction notebook is [weather_data_extraction.ipynb](../weather_data_extraction.ipynb), matching the version 1.1.0 software archive.

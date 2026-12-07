@@ -1,45 +1,50 @@
-# Adaptive PM2.5 forecasting — research and journal revision
+# Interpretable and adaptive urban PM2.5 forecasting across time-series models
 
-This project compares SARIMAX, Prophet and NeuralProphet for Beijing PM2.5 under
-Perfect Prognosis, using weekly walk-forward refitting and frozen parameters
-with residual correction. The Scientific Reports revision builds on this study
-with implementation corrections and the additional analyses requested in review.
+This repository contains experiments comparing SARIMAX, Prophet and NeuralProphet
+for hourly PM2.5 forecasting in Beijing. The primary evaluation uses 23 weekly
+forecast origins and 3,624 observed target hours, comparing weekly expanding refits
+with frozen parameters and EWMA residual correction.
 
-## Start here
+## Code and data archive
 
-- **Original experiments:** [main.ipynb](main.ipynb), preserved unchanged.
-- **Revision experiments:** [revision/main_revision.ipynb](revision/main_revision.ipynb), the main notebook entry point for revised work.
-- **Current findings:** [Phase 1 summary](revision/reports/PHASE1_SUMMARY.md).
-- **Revision tracking:** [plan](revision/REVISION_PLAN.md), [reviewer tracker](revision/REVIEWER_TRACKER.md), and [response draft](revision/RESPONSE_TO_REVIEWERS.md).
+The versioned reproduction archive, including the study dataset and extraction
+notebook, is available at https://doi.org/10.5281/zenodo.24945464 (version 1.1.0).
+The original dataset archive remains at https://doi.org/10.5281/zenodo.23170178.
+Use the archived dataset to reproduce the published results; new API requests can
+return different values. The software archive includes its MIT license and
+reproduction instructions. Provider data remain subject to their own terms.
+
+## Experiment entry points
+
+- [Corrected experiment notebook](revision/corrected/main_revision.ipynb): the experiments underlying the manuscript.
+- [Experimental protocol](revision/corrected/PROTOCOL.md): preprocessing, fitting, scoring and analysis definitions.
+- [Saved results](revision/corrected/reports/PHASE3_RESULTS.md): analyses of the corrected forecasts.
+- [Validation selection](revision/corrected/artifacts/phase2/selection.json): candidate results and selected settings.
+- [Data extraction notebook](weather_data_extraction.ipynb): API request parameters and extraction code; requires an `OPENWEATHER_API_KEY` environment variable. Requests are disabled by default.
+- [Original experiment notebook](main.ipynb): the historical implementation, preserved separately from the corrected experiments.
 
 ## Repository layout
 
 ```text
-main.ipynb                 Original experimental notebook
-data/                      Original local datasets
-PM_Forecasting_Environmental_Modeling_Assessment_Submission/
-                           Preserved submitted manuscript and figures
-revision/
-    main_revision.ipynb    Main revision notebook
-    code/                  Supporting reusable code
-    config/                Recorded experimental protocol
-    tests/                 Scientific correctness checks
-    reports/               Audit findings and protocol decisions
-    artifacts/             Generated evidence and results
-legacy/
-    scripts/               Earlier standalone forecasting scripts
-    notebooks/             Earlier extraction notebook
-    outputs/               Original figures and weekly plots
-    exploratory/           Other older experimental notebooks
-    logs/                  Historical training logs
+revision/corrected/code/         Corrected experiment and analysis implementation
+revision/corrected/config/       Experiment configurations
+revision/corrected/artifacts/    Saved validation, forecasts, metrics and audits
+revision/corrected/tests/        Scientific contract checks
+revision/code/                  Earlier implementation
+revision/artifacts/             Earlier experimental evidence
+legacy/                         Earlier scripts and figures
 ```
 
-Run the original notebook from the project root so its `./data/` paths continue
-to work. Its historical plots are archived; rerunning its original plotting cells
-will recreate `regime1_weekly_plots/` at the root. No original notebook cells were
-rewritten for this organization change.
+See [experiment instructions](revision/corrected/README.md) before running code.
+The earlier artifacts are retained for provenance and are not the primary
+manuscript results. Local data, manuscript preparation and correspondence are
+excluded from public Git tracking.
 
-See [revision instructions](revision/README.md) for reproducible audit/check
-commands and [archive notes](legacy/README.md) for old-file locations. Local
-datasets, environments and training logs remain excluded by the existing ignore
-policy; this organization does not stage or commit files.
+## Interpretation and limits
+
+This is a retrospective Perfect Prognosis evaluation using actual future gas
+covariates. Pollutant targets are API-derived estimates, not independently
+verified station measurements. The API-derived concentrations differ markedly
+from reported Beijing monitoring concentrations. Conditional regressor effects
+do not establish causality, and the study does not demonstrate operational
+forecasting skill with forecast gas inputs.
